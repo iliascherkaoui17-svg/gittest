@@ -1,0 +1,34 @@
+name: Basic CI Demo
+
+# When this workflow runs
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# What tasks this workflow executes
+jobs:
+  check-repo:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download your repository files onto the GitHub runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Run basic shell commands to verify files exist
+      - name: List files and check README
+        run: |
+          echo "CI is running on branch: $GITHUB_REF_NAME"
+          ls -la
+          cat README.md
+
+      # Step 3: Simple automated pass/fail check
+      - name: Verify README.md is not empty
+        run: |
+          if [ ! -s README.md ]; then
+            echo "Error: README.md is empty!"
+            exit 1
+          fi
+          echo "Success: README.md exists and is not empty!"

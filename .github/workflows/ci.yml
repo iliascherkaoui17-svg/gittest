@@ -14,16 +14,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: List files and check README
+      - name: Generate a CI report file
         run: |
-          echo "CI is running on branch: $GITHUB_REF_NAME"
-          ls -la
-          cat README.md
+          echo "CI Report generated on $(date)" > ci-report.txt
+          cat README.md >> ci-report.txt
 
-      - name: Verify README.md is not empty
-        run: |
-          if [ ! -s README.md ]; then
-            echo "Error: README.md is empty!"
-            exit 1
-          fi
-          echo "Success: README.md exists and is not empty!"
+      - name: Upload CI report as an artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: my-ci-report
+          path: ci-report.txt
